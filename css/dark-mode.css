@@ -1,0 +1,560 @@
+/* Mente Ativa - Container de controles (Tamanho das letras, Modo Escuro, Tirar Dúvidas) */
+
+/* Toggle button to open/close the panel */
+.ma-toggle-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100001;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: var(--cor-fundo-card, #ffffff);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.13);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    transition: all 0.25s ease;
+    color: #000000;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1;
+}
+
+.ma-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    background: var(--cor-primaria, #3b82f6);
+    color: #ffffff;
+}
+
+.ma-toggle-btn:focus-visible {
+    outline: 3px solid var(--cor-terceira, #F59E0B);
+    outline-offset: 2px;
+}
+
+/* Panel - hidden by default, slides in when .open */
+.mente-ativa-controls {
+    position: fixed;
+    top: 72px;
+    right: 16px;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    max-width: 320px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.97);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.mente-ativa-controls.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* Backdrop to detect clicks outside the panel */
+.ma-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    display: none;
+}
+
+.ma-backdrop.visible {
+    display: block;
+}
+
+.ma-btn {
+    padding: 14px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px !important;
+    font-weight: 600;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: var(--cor-fundo-card, #ffffff);
+    color: #000000;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.13);
+    text-align: center;
+}
+
+.ma-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    background: var(--cor-primaria, #3b82f6);
+    color: #ffffff;
+}
+
+.ma-btn:focus-visible {
+    outline: 3px solid var(--cor-terceira, #F59E0B);
+    outline-offset: 2px;
+}
+
+/* Font-size control: [ - ] [ label ] [ + ] */
+.ma-btn-font-size {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    overflow: hidden;
+}
+
+.ma-btn-font-minus,
+.ma-btn-font-plus {
+    flex: 0 0 auto;
+    width: 44px;
+    padding: 14px 0;
+    border: none;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px !important;
+    font-weight: 700;
+    cursor: pointer;
+    color: inherit;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ma-btn-font-disabled,
+.ma-btn-font-minus:disabled,
+.ma-btn-font-plus:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.ma-btn-font-label {
+    flex: 1;
+    text-align: center;
+    padding: 14px 4px;
+    font-size: 18px !important;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.ma-btn-font-pct {
+    display: block;
+    font-size: 13px !important;
+    font-weight: 400;
+    opacity: 0.75;
+    margin-top: 2px;
+}
+
+html.modo-escuro .ma-btn {
+    background: var(--dm-surface-elevated, rgba(51, 65, 85, 0.96));
+    color: var(--dm-text, #f8fafc);
+    border-color: var(--dm-border, rgba(255, 255, 255, 0.28));
+}
+
+html.modo-escuro .ma-btn:hover {
+    background: var(--dm-link-hover, #dbeafe);
+    color: #0f172a;
+}
+
+html.modo-escuro .ma-toggle-btn {
+    background: var(--dm-surface-elevated, rgba(51, 65, 85, 0.96));
+    color: var(--dm-text, #f8fafc);
+    border: 2px solid var(--dm-border, rgba(255, 255, 255, 0.28));
+}
+
+html.modo-escuro .ma-toggle-btn:hover {
+    background: var(--cor-primaria, #3b82f6);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+body.assistente-aberto #mente-ativa-controls,
+body.assistente-aberto .ma-toggle-btn {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .ma-toggle-btn {
+        top: 12px;
+        right: 12px;
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .mente-ativa-controls {
+        top: 62px;
+        right: 12px;
+        gap: 6px;
+        max-width: 260px;
+    }
+
+    .ma-btn {
+        padding: 10px 14px;
+        font-size: 15px !important;
+    }
+
+    .ma-btn-font-minus,
+    .ma-btn-font-plus {
+        width: 38px;
+        font-size: 20px !important;
+        padding: 10px 0;
+    }
+
+    .ma-btn-font-label {
+        font-size: 15px !important;
+        padding: 10px 4px;
+    }
+
+    .ma-btn-font-pct {
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .ma-toggle-btn {
+        top: 8px;
+        right: 8px;
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .mente-ativa-controls {
+        top: 54px;
+        right: 8px;
+        gap: 5px;
+        max-width: 230px;
+    }
+
+    .ma-btn {
+        padding: 8px 10px;
+        font-size: 13px !important;
+        border-radius: 8px;
+    }
+
+    .ma-btn-font-minus,
+    .ma-btn-font-plus {
+        width: 34px;
+        font-size: 18px !important;
+        padding: 8px 0;
+    }
+
+    .ma-btn-font-label {
+        font-size: 13px !important;
+        padding: 8px 2px;
+    }
+
+    .ma-btn-font-pct {
+        font-size: 11px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .ma-toggle-btn {
+        top: 6px;
+        right: 6px;
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .mente-ativa-controls {
+        top: 48px;
+        right: 6px;
+        gap: 4px;
+        max-width: 190px;
+    }
+
+    .ma-btn {
+        padding: 6px 8px;
+        font-size: 12px !important;
+        border-radius: 6px;
+    }
+
+    .ma-btn-font-minus,
+    .ma-btn-font-plus {
+        width: 30px;
+        font-size: 16px !important;
+        padding: 6px 0;
+    }
+
+    .ma-btn-font-label {
+        font-size: 11px !important;
+        padding: 6px 2px;
+    }
+
+    .ma-btn-font-pct {
+        font-size: 10px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .ma-toggle-btn {
+        top: 4px;
+        right: 4px;
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .mente-ativa-controls {
+        top: 42px;
+        right: 4px;
+        gap: 3px;
+        max-width: 160px;
+    }
+
+    .ma-btn {
+        padding: 5px 6px;
+        font-size: 11px !important;
+        border-radius: 5px;
+    }
+
+    .ma-btn-font-minus,
+    .ma-btn-font-plus {
+        width: 26px;
+        font-size: 14px !important;
+        padding: 5px 0;
+    }
+
+    .ma-btn-font-label {
+        font-size: 10px !important;
+        padding: 5px 1px;
+        white-space: normal;
+        line-height: 1.1;
+    }
+
+    .ma-btn-font-pct {
+        font-size: 9px !important;
+    }
+}
+
+/* =============================================================================
+   Tema escuro — tokens, contraste e legibilidade (ativado só com html.modo-escuro)
+   ============================================================================= */
+
+html.modo-escuro {
+    color-scheme: dark;
+
+    /* Semânticos (contraste alto, leitura para idosos) */
+    --dm-text: #f8fafc;
+    --dm-text-muted: #e2e8f0;
+    --dm-surface: rgba(30, 41, 59, 0.94);
+    --dm-surface-elevated: rgba(51, 65, 85, 0.96);
+    --dm-border: rgba(255, 255, 255, 0.28);
+    --dm-link: #93c5fd;
+    --dm-link-hover: #dbeafe;
+    --dm-input-bg: #0f172a;
+    --dm-input-fg: #f8fafc;
+    --dm-input-border: rgba(255, 255, 255, 0.38);
+    --dm-placeholder: #cbd5e1;
+
+    /* Design system — sobrescreve :root das páginas (maior especificidade que :root) */
+    --cor-fundo: #0f172a;
+    --cor-fundo-card: rgba(30, 41, 59, 0.94);
+    --cor-texto: #f8fafc;
+    --cor-texto-claro: #e2e8f0;
+    --border: rgba(255, 255, 255, 0.28);
+    --primary-light: rgba(147, 197, 253, 0.22);
+    --sombra: 0 10px 28px rgba(0, 0, 0, 0.55);
+    --sombra-hover: 0 14px 36px rgba(0, 0, 0, 0.62);
+    --cor-primaria: #60a5fa;
+    --cor-secundaria: #34d399;
+    --cor-terceira: #fbbf24;
+    --cor-sucesso: #4ade80;
+}
+
+html.modo-escuro body {
+    color: var(--cor-texto);
+}
+
+html.modo-escuro .dark-mode-btn {
+    background: var(--dm-surface-elevated);
+    color: var(--dm-text);
+    border: 2px solid var(--dm-border);
+}
+
+html.modo-escuro .dark-mode-btn:hover {
+    background: var(--dm-link-hover);
+    color: #0f172a;
+    box-shadow: 0 0 0 2px var(--dm-link-hover), 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+
+
+/* Cabeçalhos e áreas: contorno explícito (não depender só da cor de fundo) */
+html.modo-escuro .header {
+    border: 1px solid var(--dm-border);
+    background-color: var(--cor-fundo-card)
+}
+
+html.modo-escuro .game-card,
+html.modo-escuro .menu-btn,
+html.modo-escuro .group-btn {
+    border-color: var(--dm-border);
+}
+
+html.modo-escuro .card,
+html.modo-escuro .chat-container,
+html.modo-escuro .chat-messages {
+    border: 1px solid var(--dm-border);
+}
+
+html.modo-escuro .back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: var(--cor-fundo-card);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: var(--sombra);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+html.modo-escuro .back-btn svg {
+    fill: var(--cor-texto);
+}
+
+html.modo-escuro .modal-overlay .modal {
+    background: var(--cor-fundo-card);
+    color: var(--cor-texto);
+    border: 1px solid var(--dm-border);
+}
+
+html.modo-escuro .tts-btn {
+    border: 2px solid var(--dm-border);
+}
+
+html.modo-escuro input,
+html.modo-escuro select,
+html.modo-escuro textarea,
+html.modo-escuro #userInput {
+    background-color: var(--dm-input-bg);
+    color: var(--dm-input-fg);
+    border-color: var(--dm-input-border);
+}
+
+html.modo-escuro input::placeholder,
+html.modo-escuro textarea::placeholder,
+html.modo-escuro #userInput::placeholder {
+    color: var(--dm-placeholder);
+    opacity: 1;
+}
+
+html.modo-escuro .help-box li {
+    background: var(--cor-fundo-card);
+    border: 1px solid var(--dm-border);
+}
+
+html.modo-escuro .message.assistant .message-content {
+    border: 1px solid var(--dm-border);
+}
+
+html.modo-escuro .action-btn:hover {
+    background: var(--dm-surface-elevated);
+}
+
+/* Links em texto corrido (evita cards/botões âncora) */
+html.modo-escuro .message-content a,
+html.modo-escuro .help-box a {
+    color: var(--dm-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+}
+
+html.modo-escuro .message-content a:hover,
+html.modo-escuro .help-box a:hover {
+    color: var(--dm-link-hover);
+}
+
+/* Textos ainda com cores fixas (#1E293B / #64748B) em alguns jogos */
+html.modo-escuro .game-title,
+html.modo-escuro .feedback-title,
+html.modo-escuro .question-text,
+html.modo-escuro .stat-value,
+html.modo-escuro .score-display,
+html.modo-escuro .timer-display {
+    color: var(--cor-texto);
+}
+
+
+
+html.modo-escuro .feedback-subtitle,
+html.modo-escuro .instruction-hint,
+html.modo-escuro .stat-label {
+    color: var(--cor-texto-claro);
+}
+
+html.modo-escuro footer {
+    color: var(--cor-texto-claro);
+}
+
+/* Bootstrap modais em dark mode */
+html.modo-escuro .modal-content {
+    background: var(--cor-fundo-card);
+    color: var(--cor-texto);
+    border: 1px solid var(--dm-border);
+}
+
+html.modo-escuro .modal-header,
+html.modo-escuro .modal-footer {
+    border-color: var(--dm-border);
+}
+
+html.modo-escuro .btn-close {
+    filter: invert(1) brightness(200%);
+}
+
+/* Botões de ação em dark mode */
+html.modo-escuro .btn {
+    background: #3B82F6;
+    color: white;
+}
+
+html.modo-escuro .btn:hover {
+    background: #60A5FA;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(96, 165, 250, 0.35);
+}
+
+html.modo-escuro .btn-secondary {
+    background: var(--cor-terceira);
+    color: #0f172a;
+}
+
+html.modo-escuro .btn-secondary:hover {
+    background: #FDE68A;
+    color: #0f172a;
+}
+
+html.modo-escuro .btn-outline {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+    background: transparent;
+}
+
+html.modo-escuro .btn-outline:hover {
+    background: var(--cor-primaria);
+    color: #0f172a;
+}
+
+html.modo-escuro .next-btn {
+    background: #34d399;
+    color: #0f172a;
+}
+
+html.modo-escuro .next-btn:hover {
+    background: #6EE7B7;
+    transform: scale(1.05);
+}
